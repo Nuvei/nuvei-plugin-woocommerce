@@ -1759,14 +1759,6 @@ class Nuvei_Pfw_Gateway extends WC_Payment_Gateway {
                 'type'        => 'title',
             ),
 			
-            // pending dmn -> on-hold
-			'status_pending' => array(
-				'title'         => __( 'Status Pending DMN', 'nuvei-payments-for-woocommerce' ),
-				'type'          => 'select',
-				'options'       => $statuses,
-				'default'       => 'on-hold',
-				'description'   => __( 'The status for Nuvei transactions who still wait for a DMN. This change is triggered after Settle, Refund and Void.', 'nuvei-payments-for-woocommerce' ),
-			),
 			// auth -> pending payment
 			'status_auth' => array(
 				'title'         => __( 'Status Authorized', 'nuvei-payments-for-woocommerce' ),

@@ -771,10 +771,6 @@ msgstr ""
 msgid "Status Paid"
 msgstr ""
 
-#: includes/class-nuvei-pfw-gateway.php:1686
-msgid "Status Pending DMN"
-msgstr ""
-
 #: includes/class-nuvei-pfw-gateway.php:1710
 msgid "Status Refunded"
 msgstr ""
@@ -865,12 +861,6 @@ msgstr ""
 
 #: includes/class-nuvei-pfw-gateway.php:1714
 msgid "The status for Nuvei Refunded transactions."
-msgstr ""
-
-#: includes/class-nuvei-pfw-gateway.php:1690
-msgid ""
-"The status for Nuvei transactions who still wait for a DMN. This change is "
-"triggered after Settle, Refund and Void."
 msgstr ""
 
 #: includes/class-nuvei-pfw-gateway.php:1722
