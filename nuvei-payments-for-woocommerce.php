@@ -3,7 +3,7 @@
  * Plugin Name: Nuvei Payments for Woocommerce
  * Plugin URI: https://wordpress.com/plugins/nuvei-payments-for-woocommerce
  * Description: Nuvei Gateway for WooCommerce
- * Version: 3.16.0
+ * Version: 3.16.1
  * Author: Nuvei
  * Author URI: https://nuvei.com
  * License: GPLv2
