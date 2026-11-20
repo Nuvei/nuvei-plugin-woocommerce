@@ -1063,7 +1063,6 @@ abstract class Nuvei_Pfw_Request {
 		}
 
         Nuvei_Pfw_Logger::write( $transactions_data, 'The transaction was added to the Order meta data.' );
-		// $this->sc_order->save();
 	}
 
 	/**
@@ -1257,7 +1256,6 @@ abstract class Nuvei_Pfw_Request {
         $rel_trans_id   = $rel_tr_id ?? Nuvei_Pfw_Http::get_param( 'relatedTransactionId' );
         $payment_method = $pm ?? Nuvei_Pfw_Http::get_param( 'payment_method' );
         $currency       = $curr ?? Nuvei_Pfw_Http::get_param( 'currency' );
-        $msg            = [];
 
         // phpcs:ignore
         $msg_transaction = '<b>' . $transaction_type . ' </b> '
@@ -1285,17 +1283,16 @@ abstract class Nuvei_Pfw_Request {
 
 		switch ( strtolower($req_status) ) {
 			case 'canceled':
-				$message            = $gw_data;
-				$msg['class'] = 'woocommerce_message';
+				$message = $gw_data;
 
 				if ( in_array( $transaction_type, array( 'Auth', 'Settle', 'Sale' ) ) ) {
 					$status = $this->nuvei_gw->get_option( 'status_fail' );
 				}
+                
 				break;
 
 			case 'approved':
-				$order_amount       = number_format($this->sc_order->get_total(), 2, '.', '');
-				$msg['class'] = 'woocommerce_message';
+				$order_amount = number_format($this->sc_order->get_total(), 2, '.', '');
 
 				// Void
 				if ( 'Void' === $transaction_type ) {
@@ -1410,8 +1407,6 @@ abstract class Nuvei_Pfw_Request {
                     . ( ! empty( $reason ) ? __( 'Reason: ', 'nuvei-payments-for-woocommerce' ) . $reason . '<br/>' : '' )
                     . ( ! empty( $message ) ? __( 'Message: ', 'nuvei-payments-for-woocommerce' ) . $message : '' );
 
-                $msg['class'] = 'woocommerce_message';
-
 				if ( in_array( $transaction_type, array( 'Auth', 'Sale' ) ) ) {
 					$status = $this->nuvei_gw->get_option( 'status_fail' );
                     break;
@@ -1428,14 +1423,13 @@ abstract class Nuvei_Pfw_Request {
 				break;
 
 			case 'pending':
-				$message            = $gw_data;
-				$msg['class'] = 'woocommerce_message woocommerce_message_info';
+				$message    = $gw_data;
+//                $status     = 'on-hold';
 				break;
 		}
 
 		if ( ! empty( $message ) ) {
-			$msg['message'] = $message;
-			$this->sc_order->add_order_note( $msg['message'] );
+			$this->sc_order->add_order_note( $message );
 		}
 
         Nuvei_Pfw_Logger::write(
