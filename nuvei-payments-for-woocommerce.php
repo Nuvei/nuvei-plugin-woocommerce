@@ -11,10 +11,9 @@
  * Domain Path: /languages
  * Requires at least: 6.4
  * Requires PHP: 7.4
- * Tested up to: 7.1
  * Requires Plugins: woocommerce
  * WC requires at least: 8.9
- * WC tested up to: 11.2.1
+ * WC tested up to: 11.3.1
  */
 
 defined( 'ABSPATH' ) || die( 'die' );

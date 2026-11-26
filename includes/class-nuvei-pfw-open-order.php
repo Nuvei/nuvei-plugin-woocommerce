@@ -27,6 +27,7 @@ class Nuvei_Pfw_Open_Order extends Nuvei_Pfw_Request {
 		$try_update_order   = true;
 		$method_params      = func_get_args(); // optionaly we will pass here Order ID.
         $open_order_details = WC()->session->get( NUVEI_PFW_SESSION_OO_DETAILS ) ?? [];
+        $app_return_url     = $method_params[0]['app_return_url'] ?? null;
         $ord_redirect_url   = '';
         
         Nuvei_Pfw_Logger::write( $method_params, 'OpenOrder class process.' );
@@ -94,7 +95,6 @@ class Nuvei_Pfw_Open_Order extends Nuvei_Pfw_Request {
 			|| empty( $addresses['billingAddress']['email'] )
 			|| $open_order_details['transactionType'] != $transaction_type
 			|| $open_order_details['userTokenId'] != $addresses['billingAddress']['email']
-//			|| ! empty( $this->sc_order )
 		) {
 			Nuvei_Pfw_Logger::write(
 				array(
@@ -130,9 +130,10 @@ class Nuvei_Pfw_Open_Order extends Nuvei_Pfw_Request {
 
 			$resp   = $uo_obj->process(
 				array(
-					'open_order_details' => $open_order_details,
-					'products_data'      => $products_data,
-					'plugin_settings'    => $this->plugin_settings,
+					'open_order_details'    => $open_order_details,
+					'products_data'         => $products_data,
+					'plugin_settings'       => $this->plugin_settings,
+					'app_return_url'        => $app_return_url,
 				)
 			);
 
@@ -181,6 +182,10 @@ class Nuvei_Pfw_Open_Order extends Nuvei_Pfw_Request {
 		$url_details['failureUrl'] = NUVEI_PFW_POPUP_AUTOCLOSE_URL;
 		$url_details['pendingUrl'] = NUVEI_PFW_POPUP_AUTOCLOSE_URL;
 		// }
+
+        if ( ! empty( $app_return_url ) ) {
+            $url_details['appReturnLink'] = $app_return_url;
+        }
 
 		$amount   = (string) number_format( $cart_total, 2, '.', '' );
 		$currency = get_woocommerce_currency();
