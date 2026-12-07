@@ -1020,11 +1020,13 @@ jQuery(function($) {
         // on the checkout/order-pay/ page
         if ( jQuery('body').hasClass('woocommerce-order-pay') ) {
             nuveiIsPayForExistingOrderPage = true;
+            
+            let pm = jQuery(`${nuveiCheckoutClassicPMethodName}:checked`).val();
 
-            console.log('[Nuvei]: selected PM ' + jQuery(nuveiCheckoutClassicPMethodName).val());
+            console.log('[Nuvei]: selected PM ' + pm );
 
             // on-load, load Simply Connect if need
-            if ( jQuery(nuveiCheckoutClassicPMethodName).val() == scTrans.paymentGatewayName ) {
+            if ( pm == scTrans.paymentGatewayName ) {
                 nuveiPayForExistingOrder();
             }
 
@@ -1038,7 +1040,7 @@ jQuery(function($) {
             // catch when the form is submitted
             jQuery( 'form#order_review' ).on( 'submit', function( e ) {
                 // error - Nuvei GW is not selected
-                if ( jQuery(`${nuveiCheckoutClassicPMethodName}:checked`).val() !== scTrans.paymentGatewayName ) {
+                if ( pm !== scTrans.paymentGatewayName ) {
                     return;
                 }
 
