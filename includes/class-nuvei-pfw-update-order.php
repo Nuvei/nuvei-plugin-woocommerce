@@ -31,6 +31,7 @@ class Nuvei_Pfw_Update_Order extends Nuvei_Pfw_Request {
 		$products_data      = $func_params['products_data'] ?? array();
 		$open_order_details = $func_params['open_order_details'] ?? array();
         $order_id           = $func_params['order_id'] ?? null;
+        $app_return_url     = $func_params['app_return_url'] ?? null;
         $cart_amount        = '';
         $session_token      = $open_order_details['sessionToken'] ?? null;
         $oo_order_id        = $open_order_details['orderId'] ?? null;
@@ -92,6 +93,10 @@ class Nuvei_Pfw_Update_Order extends Nuvei_Pfw_Request {
 		$url_details['successUrl'] = NUVEI_PFW_POPUP_AUTOCLOSE_URL;
 		$url_details['failureUrl'] = NUVEI_PFW_POPUP_AUTOCLOSE_URL;
 		$url_details['pendingUrl'] = NUVEI_PFW_POPUP_AUTOCLOSE_URL;
+        
+        if ( !empty($app_return_url) ) {
+            $url_details['appReturnLink'] = $app_return_url;
+        }
         
         $cl_un_id = $this->get_client_unique_id( $addresses['billingAddress']['email'], $products_data );
 

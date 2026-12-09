@@ -493,6 +493,7 @@ class Nuvei_Pfw_Gateway extends WC_Payment_Gateway {
                 'order_id'              => $order_id,
                 'session_token'         => Nuvei_Pfw_Http::get_param( 'nuvei_session_token' ),
                 'oo_order_id'           => Nuvei_Pfw_Http::get_param( 'nuvei_oo_order_id' ),
+                'app_return_url'        => $this->get_return_url($order),
             ));
 
             // success
@@ -909,10 +910,24 @@ class Nuvei_Pfw_Gateway extends WC_Payment_Gateway {
         if (is_null(WC()->cart)) {
             wc_load_cart();
         }
+        
+        // try to get the Order
+        $app_return_url = '';
+        
+        if (!empty($order_id)) {
+            $order = wc_get_order( $order_id );
+            
+            if ( is_a( $order, 'WC_Order' ) ) {
+                $app_return_url = $this->get_return_url($order);
+            }
+        }
 
 		// OpenOrder
 		$oo_obj  = new Nuvei_Pfw_Open_Order( $this->settings, $this->rest_params );
-		$oo_data = $oo_obj->process( array( 'order_id' => $order_id ) );
+		$oo_data = $oo_obj->process( array( 
+            'order_id'          => $order_id,
+            'app_return_url'    => $app_return_url,
+        ) );
 
         // error
 		if ( ! $oo_data || empty( $oo_data['sessionToken'] ) ) {
@@ -1759,14 +1774,6 @@ class Nuvei_Pfw_Gateway extends WC_Payment_Gateway {
                 'type'        => 'title',
             ),
 			
-            // pending dmn -> on-hold
-			'status_pending' => array(
-				'title'         => __( 'Status Pending DMN', 'nuvei-payments-for-woocommerce' ),
-				'type'          => 'select',
-				'options'       => $statuses,
-				'default'       => 'on-hold',
-				'description'   => __( 'The status for Nuvei transactions who still wait for a DMN. This change is triggered after Settle, Refund and Void.', 'nuvei-payments-for-woocommerce' ),
-			),
 			// auth -> pending payment
 			'status_auth' => array(
 				'title'         => __( 'Status Authorized', 'nuvei-payments-for-woocommerce' ),
